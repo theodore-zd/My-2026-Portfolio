@@ -1,0 +1,46 @@
+---
+import { resume } from '@/data/resume'
+import Layout from '@/layouts/main.astro'
+import { Badge } from '@/components/ui/badge'
+import { slugFromTitle } from '@/lib/slug'
+
+// Generate static paths for all projects using their titles
+export async function getStaticPaths() {
+  return resume.projects.map((p) => ({
+    params: { slug: slugFromTitle(p.title) },
+  }))
+}
+
+// Get the current slug from URL params
+const currentSlug = Astro.params.slug ?? ''
+const project = resume.projects.find((p) => slugFromTitle(p.title) === currentSlug)
+---
+
+<Layout title={project?.title ?? 'Project'} description={project?.description ?? ''}>
+  {project ? (
+    <article class="mx-auto max-w-3xl p-6">
+      <header class="mb-8">
+        <a href="/" class="text-sm text-muted-foreground hover:text-primary">← Back</a>
+        <h1 class="text-2xl font-semibold mb-2">{project.title}</h1>
+        <p class="text-sm text-muted-foreground mb-4">{project.description}</p>
+
+        <div class="flex flex-wrap gap-2 mb-4">
+          {project.tools.map((tool) => (
+            <Badge variant="secondary" className="text-xs">{tool}</Badge>
+          ))}
+        </div>
+
+        <div class="flex gap-4">
+          {project.live && project.live !== '#' ? (
+            <a href={project.live} target="_blank" rel="noopener" class="text-sm text-primary underline">Live</a>
+          ) : null}
+          {project.git && project.git !== '#' ? (
+            <a href={project.git} target="_blank" rel="noopener" class="text-sm text-primary underline">Git</a>
+          ) : null}
+        </div>
+      </article>
+    </article>
+  ) : (
+    <p class="text-center py-8">Project not found.</p>
+  )}
+</Layout>
