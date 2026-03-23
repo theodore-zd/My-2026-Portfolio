@@ -49,7 +49,7 @@ const resumeData = {
   phone: "+1 (555) 010-9876",
   github: "https://github.com/theodore-zd",
   linkedin: "https://www.linkedin.com/in/theodore-zurek-dunne-37885b164/",
-  resumeUrl: "/Theodore_Zurek-Dunne_Resume-2024.pdf",
+  resumeUrl: "/Theodore_Zurek-Dunne_Resume-2025.pdf",
   professionalSummary: `Seasoned software engineer delivering fast, reliable, scalable full-stack solutions. Expert in TypeScript, Go, Python, and modern cloud architectures. I collaborate with cross-functional teams to translate complex requirements into high-quality software that drives business results and measurable impact.`,
   skills: {
     favorite: [

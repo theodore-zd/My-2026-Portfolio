@@ -1,6 +1,7 @@
 ---
 import { resume } from "@/data/resume"
 import { Badge } from "@/components/ui/badge"
+import { getTechIcon } from "@/lib/tech-icons"
 
 interface Props {
     available?: boolean
@@ -22,9 +23,9 @@ const valueProps = resume.valueProps || [
     <div class="relative mx-auto max-w-6xl px-6 py-20 md:py-32">
         <div class="flex max-w-3xl flex-col gap-6">
             {available && (
-                <Badge variant="outline" className="animate-fade-up w-fit gap-2 border-primary/30 bg-primary/5 px-3 py-1">
+                <Badge variant="outline" className="animate-fade-up w-fit gap-2 border-primary/30 bg-primary/5 px-3 py-1 font-mono">
                     <span class="h-2 w-2 animate-pulse rounded-full bg-primary" />
-                    Available for work
+                    $ status --available
                 </Badge>
             )}
             
@@ -38,13 +39,27 @@ const valueProps = resume.valueProps || [
                 {resume.headline || resume.tagline}<span class="cursor-blink"></span>
             </p>
             
-            <ul class="animate-fade-up delay-400 flex flex-col gap-2 pt-2">
-                {valueProps.map((prop) => (
-                    <li class="flex items-center gap-2 text-sm text-muted-foreground">
-                        <span class="text-primary font-bold">{'>'}</span>
-                        <span>{prop}</span>
-                    </li>
-                ))}
+            <ul class="animate-fade-up delay-400 flex flex-col gap-3 pt-2">
+                {valueProps.map((prop) => {
+                    // Extract tech names mentioned in the prop for inline icons
+                    const techNames = ["React", "Next.js", "TypeScript", "Node.js", "Python", "Go", "PostgreSQL", "MongoDB", "Docker", "CI/CD"]
+                    const foundIcons = techNames.filter(t => prop.includes(t)).map(t => ({ name: t, icon: getTechIcon(t) })).filter(t => t.icon)
+                    return (
+                        <li class="flex items-center gap-2 text-sm text-muted-foreground">
+                            <span class="text-primary font-bold shrink-0">{'>'}</span>
+                            <span>{prop}</span>
+                            {foundIcons.length > 0 && (
+                                <span class="flex items-center gap-1.5 ml-1 opacity-50">
+                                    {foundIcons.map(({ icon }) => (
+                                        <svg role="img" viewBox="0 0 24 24" class="size-3.5 fill-muted-foreground">
+                                            <path d={icon!.path} />
+                                        </svg>
+                                    ))}
+                                </span>
+                            )}
+                        </li>
+                    )
+                })}
             </ul>
             
             <div class="animate-fade-up delay-500 flex flex-wrap gap-4 pt-4">

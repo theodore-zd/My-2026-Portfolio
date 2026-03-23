@@ -6,6 +6,7 @@ import {
   CardDescription,
 } from "@/components/ui/card"
 import { Badge } from "@/components/ui/badge"
+import { getTechIcon } from "@/lib/tech-icons"
 
 interface AboutCardProps {
   title?: string
@@ -48,11 +49,23 @@ export default function AboutCard({
         </p>
 
         <div className="flex flex-wrap gap-1.5">
-          {technologies.map((tech) => (
-            <Badge key={tech} variant="secondary" className="text-xs">
-              {tech}
-            </Badge>
-          ))}
+          {technologies.map((tech) => {
+            const icon = getTechIcon(tech)
+            return (
+              <Badge key={tech} variant="secondary" className="gap-1 text-xs">
+                {icon && (
+                  <svg
+                    role="img"
+                    viewBox="0 0 24 24"
+                    className="size-3 fill-muted-foreground"
+                  >
+                    <path d={icon.path} />
+                  </svg>
+                )}
+                {tech}
+              </Badge>
+            )
+          })}
         </div>
 
         <div className="flex gap-3">

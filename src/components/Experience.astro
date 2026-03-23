@@ -6,9 +6,9 @@ import { Badge } from "@/components/ui/badge"
 const experiences = resume.experiences
 ---
 
-<section id="experience" class="border-b border-border py-16">
+<section id="experience" class="border-b border-border py-24">
     <div class="mx-auto max-w-6xl px-6">
-        <div class="mb-12">
+        <div class="mb-10">
             <p class="section-label">Previous</p>
             <h2 class="section-title">Experience</h2>
         </div>
@@ -91,17 +91,17 @@ const experiences = resume.experiences
 
 <style>
     .experience-tab[data-active="true"] {
-        background-color: oklch(0.55 0.15 131);
-        color: oklch(0.12 0 0);
-        border-color: oklch(0.55 0.15 131);
+        background-color: var(--primary);
+        color: var(--primary-foreground);
+        border-color: var(--primary);
     }
     
     .experience-tab[data-active="true"] .text-primary {
-        color: oklch(0.12 0 0);
+        color: var(--primary-foreground);
         opacity: 0.7;
     }
     
     .dark .experience-tab[data-active="true"] {
-        color: oklch(0.12 0 0);
+        color: var(--primary-foreground);
     }
 </style>
