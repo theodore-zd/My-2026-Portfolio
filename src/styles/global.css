@@ -34,18 +34,20 @@
   --card-foreground: oklch(0.87 0.003 90);
   --popover: oklch(0.18 0.005 264);
   --popover-foreground: oklch(0.87 0.003 90);
-  --primary: oklch(0.73 0.13 131);
+  --primary: oklch(0.64 0.18 120);
   --primary-foreground: oklch(0.14 0.005 264);
-  --secondary: oklch(0.37 0.09 270);
+  /* --secondary: oklch(0.37 0.09 270); */
+  --secondary: oklch(87.016% 0.00285 84.339 / 0.2);
   --secondary-foreground: oklch(0.87 0.003 90);
   --muted: oklch(0.24 0.005 264);
   --muted-foreground: oklch(0.72 0 0);
-  --accent: oklch(0.37 0.09 270);
+  /* --accent: oklch(0.37 0.09 270); */
+  --accent: oklch(87.016% 0.00285 84.339 / 0.2);
   --accent-foreground: oklch(0.87 0.003 90);
-  --destructive: oklch(0.68 0.16 25);
+  --destructive: oklch(0.62 0.22 25);
   --border: oklch(0.24 0.005 264);
   --input: oklch(0.28 0.005 264);
-  --ring: oklch(0.73 0.13 131);
+  --ring: oklch(0.64 0.18 120);
 }
 
 @theme inline {
@@ -320,5 +322,69 @@
 
   .link-underline:hover::after {
     width: 100%;
+  }
+
+  .falcon-exit {
+    animation: falcon-exit 3s ease-in forwards;
+  }
+
+  .falcon-enter {
+    animation: falcon-enter 2s ease-out forwards;
+  }
+
+  .falcon-wobble {
+    animation: falcon-wobble 2s ease-in-out infinite;
+  }
+
+  @keyframes falcon-exit {
+    0% {
+      transform: translate(0, 0);
+    }
+    100% {
+      transform: translate(-2000px, -2000px);
+    }
+  }
+
+  @keyframes falcon-enter {
+    0% {
+      transform: translate(2000px, 2000px);
+    }
+    100% {
+      transform: translate(0, 0);
+    }
+  }
+
+  @keyframes falcon-wobble {
+    0%,
+    100% {
+      transform: rotate(0deg);
+    }
+    10% {
+      transform: rotate(-7deg);
+    }
+    20% {
+      transform: rotate(7deg);
+    }
+    30% {
+      transform: rotate(0deg);
+    }
+    40% {
+      transform: rotate(7deg);
+    }
+    50% {
+      transform: rotate(-7deg);
+    }
+    60% {
+      transform: rotate(0deg);
+    }
+    70% {
+      transform: rotate(7deg);
+    }
+    80% {
+      transform: rotate(-7deg);
+    }
+    90% {
+      transform: rotate(0deg);
+    }
   }
 }

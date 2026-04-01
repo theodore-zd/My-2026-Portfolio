@@ -1,5 +1,6 @@
 ---
 import { resume } from "@/data/resume"
+import StatusLabel from "./StatusLabel.astro"
 
 const {
     title = "Let's make something awesome!",
@@ -13,7 +14,7 @@ const {
     <div class="absolute inset-0 dot-pattern opacity-30" />
     <div class="relative mx-auto max-w-6xl px-6 py-20">
         <div class="mx-auto max-w-2xl text-center">
-            <p class="mb-4 text-xs text-primary font-mono font-bold terminal-prompt">status --ready</p>
+            <StatusLabel label=" --ready" />
             <h2 class="mb-4 section-title md:text-4xl">
                 {title}
             </h2>

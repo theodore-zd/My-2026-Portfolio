@@ -1,41 +1,31 @@
 ---
 import { resume } from "@/data/resume"
-import { Badge } from "@/components/ui/badge"
 import { getTechIcon } from "@/lib/tech-icons"
-
-interface Props {
-    available?: boolean
-}
-
-const { available = true } = Astro.props
+import StarWarsFalcon from "./StarWarsFalcon.astro"
+import StatusLabel from "./StatusLabel.astro"
 
 const valueProps = resume.valueProps || [
     "Frontend: React, Next.js, TypeScript, Tailwind",
-    "Backend: Node.js, Python, Go, PostgreSQL, MongoDB",
+    "Backend: Node.js, Python, Go, PostgreSQL",
     "DevOps: Docker, CI/CD, cloud deployment"
 ]
 ---
 
 <section class="relative overflow-hidden border-b border-border">
-    <div class="absolute inset-0 bg-[radial-gradient(ellipse_at_top,_var(--tw-gradient-stops))] from-primary/5 via-transparent to-transparent" />
+    <div class="absolute inset-0 from-primary/5 via-transparent to-transparent" />
     <div class="absolute inset-0 dot-pattern opacity-50" />
     
     <div class="relative mx-auto max-w-6xl px-6 py-20 md:py-32">
-        <div class="flex max-w-3xl flex-col gap-6">
-            {available && (
-                <Badge variant="outline" className="animate-fade-up w-fit gap-2 border-primary/30 bg-primary/5 px-3 py-1 font-mono">
-                    <span class="h-2 w-2 animate-pulse rounded-full bg-primary" />
-                    $ status --available
-                </Badge>
-            )}
+        <div class="flex max-w-3xl flex-col gap-1">
+            <StatusLabel label=" --available" />
             
-            <p class="animate-fade-up delay-100 text-lg font-semibold text-primary">Hi, my name is</p>
+            <p class="animate-fade-up delay-100 text-lg text-muted-foreground md:text-2xl">Hi, my name is</p>
             
-            <h1 class="animate-fade-up delay-200 text-4xl font-bold tracking-tight md:text-6xl">
+            <h1 class="animate-fade-up delay-200 text-4xl font-bold tracking-tight md:text-6xl py-2">
                 {resume.name}
             </h1>
             
-            <p class="animate-fade-up delay-300 text-xl text-muted-foreground md:text-2xl">
+            <p class="animate-fade-up delay-300 text-xl text-muted-foreground md:text-2xl pb-4">
                 {resume.headline || resume.tagline}<span class="cursor-blink"></span>
             </p>
             
@@ -85,5 +75,6 @@ const valueProps = resume.valueProps || [
                 </a>
             </div>
         </div>
+    </div>
     </div>
 </section>

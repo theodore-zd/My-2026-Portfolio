@@ -1,83 +1,15 @@
 ---
 import Layout from "@/layouts/main.astro"
 import Hero from "@/components/Hero.astro"
-import AboutCard from "@/components/AboutCard"
 import TechStack from "@/components/TechStack.astro"
 import Experience from "@/components/Experience.astro"
 import Projects from "@/components/Projects.astro"
 import Awards from "@/components/Awards.astro"
 import CTA from "@/components/CTA.astro"
-import { resume } from "@/data/resume"
 ---
 
 <Layout>
     <Hero available={true} />
-    
-    <section class="border-b border-border py-24">
-        <div class="mx-auto max-w-6xl px-6">
-            <div class="grid gap-8 lg:grid-cols-2">
-                <AboutCard 
-                    client:load
-                    title={resume.name}
-                    subtitle={resume.title}
-                    description={resume.professionalSummary}
-                    technologies={resume.skills.favorite.slice(0, 6)}
-                    githubUrl={resume.github}
-                    email={resume.email}
-                />
-                
-                <!-- Key Impact Highlights -->
-                <div class="flex flex-col gap-4">
-                    <div class="mb-2">
-                        <p class="section-label">Impact</p>
-                        <h3 class="text-lg font-semibold">Key Achievements</h3>
-                    </div>
-                    
-                    <div class="space-y-3">
-                        <div class="terminal-card rounded-lg border border-border bg-card/50 p-4 animate-fade-up delay-100">
-                            <div class="flex items-start gap-3">
-                                <span class="text-primary text-xl font-bold">43%</span>
-                                <div>
-                                    <p class="text-sm font-medium">UI/UX Improvement</p>
-                                    <p class="text-xs text-muted-foreground mt-0.5">User testing scores increased through design system implementation</p>
-                                </div>
-                            </div>
-                        </div>
-                        
-                        <div class="terminal-card rounded-lg border border-border bg-card/50 p-4 animate-fade-up delay-200">
-                            <div class="flex items-start gap-3">
-                                <span class="text-primary text-xl font-bold">65%</span>
-                                <div>
-                                    <p class="text-sm font-medium">User Adoption Increase</p>
-                                    <p class="text-xs text-muted-foreground mt-0.5">Led comprehensive redesign that drove significant adoption growth</p>
-                                </div>
-                            </div>
-                        </div>
-                        
-                        <div class="terminal-card rounded-lg border border-border bg-card/50 p-4 animate-fade-up delay-300">
-                            <div class="flex items-start gap-3">
-                                <span class="text-primary text-xl font-bold">33%</span>
-                                <div>
-                                    <p class="text-sm font-medium">Faster Development Cycles</p>
-                                    <p class="text-xs text-muted-foreground mt-0.5">Built reusable components and design systems that accelerated delivery</p>
-                                </div>
-                            </div>
-                        </div>
-                        
-                        <div class="terminal-card rounded-lg border border-border bg-card/50 p-4 animate-fade-up delay-400">
-                            <div class="flex items-start gap-3">
-                                <span class="text-primary text-xl font-bold">53%</span>
-                                <div>
-                                    <p class="text-sm font-medium">Organic Traffic Growth</p>
-                                    <p class="text-xs text-muted-foreground mt-0.5">Achieved 95+ Lighthouse scores with performance-optimized sites</p>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
     
     <TechStack />
     
